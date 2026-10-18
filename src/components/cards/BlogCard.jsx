@@ -103,28 +103,73 @@ function PostItem({ post }) {
   );
 }
 
-// Parse Medium RSS feed via a public RSS-to-JSON proxy
-async function fetchMediumPosts(username, maxPosts) {
-  // Use a 5-minute cache buster to update posts quicker than the 1-hour proxy cache
-  const cacheBuster = Math.floor(Date.now() / 300000);
-  const rssUrl = `https://medium.com/feed/@${username}?t=${cacheBuster}`;
-  const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-
+// Strategy 1: allorigins raw proxy — fetch XML and parse with DOMParser
+async function fetchViaAllOrigins(rssUrl, maxPosts) {
+  const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
   const res = await fetch(proxyUrl, { cache: 'no-cache' });
-  if (!res.ok) throw new Error('RSS fetch failed');
+  if (!res.ok) throw new Error(`allorigins HTTP ${res.status}`);
+  const xmlText = await res.text();
+  if (!xmlText || !xmlText.includes('<item>')) throw new Error('allorigins: no items in XML');
 
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xmlText, 'text/xml');
+  const parseError = doc.querySelector('parsererror');
+  if (parseError) throw new Error('allorigins: XML parse error');
+
+  const items = Array.from(doc.querySelectorAll('item')).slice(0, maxPosts);
+  if (items.length === 0) throw new Error('allorigins: 0 items');
+
+  return items.map((item) => {
+    const getText = (tag) => item.querySelector(tag)?.textContent?.trim() ?? '';
+    const rawDesc = getText('description');
+    const subtitle = rawDesc
+      ? rawDesc.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) + '…'
+      : '';
+    return {
+      title: getText('title'),
+      subtitle,
+      link: getText('link') || getText('guid'),
+      date: getText('pubDate'),
+    };
+  });
+}
+
+// Strategy 2: rss2json proxy
+async function fetchViaRss2Json(rssUrl, maxPosts) {
+  const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+  const res = await fetch(proxyUrl, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`rss2json HTTP ${res.status}`);
   const data = await res.json();
-  if (data.status !== 'ok') throw new Error('RSS parse failed');
+  if (data.status !== 'ok') throw new Error(`rss2json status: ${data.status}`);
+  if (!data.items?.length) throw new Error('rss2json: 0 items');
 
   return data.items.slice(0, maxPosts).map((item) => ({
     title: item.title,
-    // Strip HTML tags from description to get plain subtitle
     subtitle: item.description
-      ? item.description.replace(/<[^>]+>/g, '').slice(0, 120).trim() + '…'
+      ? item.description.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) + '…'
       : '',
     link: item.link,
     date: item.pubDate,
   }));
+}
+
+// Try each proxy in order; throws only if all fail
+async function fetchMediumPosts(username, maxPosts) {
+  const rssUrl = `https://medium.com/feed/@${username}`;
+  const strategies = [
+    () => fetchViaAllOrigins(rssUrl, maxPosts),
+    () => fetchViaRss2Json(rssUrl, maxPosts),
+  ];
+  let lastErr;
+  for (const strategy of strategies) {
+    try {
+      const items = await strategy();
+      if (items.length > 0) return items;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr ?? new Error('All RSS strategies failed');
 }
 
 export default function BlogCard() {
@@ -134,11 +179,7 @@ export default function BlogCard() {
   useEffect(() => {
     fetchMediumPosts(blog.mediumUsername, blog.maxPosts)
       .then((items) => {
-        if (items.length === 0) {
-          setPosts(blog.placeholders);
-        } else {
-          setPosts(items);
-        }
+        setPosts(items.length > 0 ? items : blog.placeholders);
       })
       .catch(() => {
         setError(true);

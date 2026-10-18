@@ -155,15 +155,29 @@ export const blog = {
   mediumUsername: "divyanshuchander",
   // Posts to show on the portfolio
   maxPosts: 4,
-  // Fallback: if RSS fails or you have no posts yet, show these placeholders
-  // Remove these once you have real Medium posts
+  // Fallback: shown when RSS fetch fails — keeps real articles visible
+  // Update these whenever you publish new posts on Medium
   placeholders: [
     {
-      title: "Coming soon — blogs on the way",
+      title: "Traditional C Strings Can Cause Unwanted Security Issues!",
       subtitle:
-        "Stay tuned for articles on full-stack dev, cybersecurity, and more.",
-      link: "https://medium.com/@divyanshuchander",
-      date: "",
+        "A deep dive into how classic C string handling leads to buffer overflows, memory corruption, and real-world vulnerabilities.",
+      link: "https://divyanshuchander.medium.com/traditional-c-strings-can-cause-unwanted-programming-security-issues-68a198505fcc",
+      date: "2026-08-25",
+    },
+    {
+      title: "Why fopen() Smokes open(): A Deep Dive into C File I/O",
+      subtitle:
+        "Comparing the POSIX open() syscall with the C standard library fopen() — buffering, portability, and when to use which.",
+      link: "https://divyanshuchander.medium.com/why-fopen-smokes-open-a-deep-dive-into-c-file-i-o-b7d8b83ecd5e",
+      date: "2026-08-18",
+    },
+    {
+      title: 'The \u201cHello World\u201d Illusion: Why Human Learning is a Breadth-First Search',
+      subtitle:
+        "Using graph traversal as a lens to understand how we learn — from abstraction layers in C to the BFS structure of human education.",
+      link: "https://divyanshuchander.medium.com/the-hello-world-illusion-why-human-learning-is-a-breadth-first-search-e8c5b693ef59",
+      date: "2026-08-17",
     },
   ],
 };
