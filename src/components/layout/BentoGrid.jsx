@@ -13,8 +13,9 @@ import BlogCard from '../cards/BlogCard';
  * Row 1: [Hero 7col]         [About 5col]
  * Row 2: [Skills 4col]       [Honors 4col]     [Resume+Contact 4col]
  * Row 3: [Project 01 — 6col] [Project 02 — 6col]
- * Row 4: [Project 03 — 12col full width]
- * Row 5: [Blog 12col — full width]
+ * Row 4: [Project 03 — 6col] [Project 04 — 6col]
+ * Row 5: [Project 05 — 12col full width]
+ * Row 6: [Blog 12col — full width]
  */
 export default function BentoGrid() {
   return (
@@ -37,7 +38,7 @@ export default function BentoGrid() {
         <ContactCard />
       </div>
 
-      {/* Row 3–4 — Projects (each is its own card) */}
+      {/* Row 3–5 — Projects (each is its own card) */}
       <div className="section-label col-span-12" style={{ marginTop: '16px', marginBottom: '-4px' }}>
         Selected Projects
       </div>
@@ -45,7 +46,7 @@ export default function BentoGrid() {
         <ProjectCard key={project.title} project={project} ordinal={i + 1} />
       ))}
 
-      {/* Row 5 — Blog */}
+      {/* Row 6 — Blog */}
       <BlogCard />
     </main>
   );

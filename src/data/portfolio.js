@@ -6,7 +6,7 @@
  * All sections map 1-to-1 with standard resume sections.
  * No other files need to be changed for content updates.
  *
- * LAST UPDATED: June 2026
+ * LAST UPDATED: December 2026
  */
 
 // ─── Personal Info ────────────────────────────────────────────────────────────
@@ -82,6 +82,27 @@ export const skills = {
 
 // ─── Projects ─────────────────────────────────────────────────────────────────
 export const projects = [
+  {
+    title: "ECU Process Supervisor",
+    subtitle: "Linux Process Supervision & Recovery Tool",
+    year: "2026",
+    stack: ["C", "Linux", "POSIX Signals", "GoogleTest", "Valgrind", "Cppcheck"],
+    description:
+      "Linux process supervisor in C that loads service configs, monitors child processes, restarts crashes up to configured limits, and handles SIGINT/SIGTERM shutdowns with a live terminal dashboard. Built with MISRA-oriented flags and validated with GoogleTest, gcov, cppcheck, and Valgrind.",
+    github: "https://github.com/divyanshuchander/ECU-Process-Supervisor",
+    featured: true,
+  },
+  {
+    title: "IRCTC Tatkal Memory Stress Testing",
+    subtitle: "Concurrent Booking & OOM Testing Engine",
+    year: "2026",
+    stack: ["C11", "POSIX Threads", "GoogleTest", "Valgrind", "Cppcheck", "Linux"],
+    description:
+      "C11 and POSIX-threads engine simulating high-contention seat booking to analyze memory behavior under load. Features a bounded FIFO queue, deterministic OOM injection with rollback, and /proc memory sampling. Validated with GoogleTest, gcov, cppcheck, and Valgrind.",
+    github:
+      "https://github.com/divyanshuchander/IRCTC-Tatkal-Memory-Stress-Testing",
+    featured: true,
+  },
   {
     title: "Oikode",
     subtitle: "Real-Time Collaborative Code Editor",
