@@ -14,8 +14,8 @@ export const personal = {
   name: "Divyanshu Chander",
   title: "Computer Science Student",
   tagline:
-    "CS undergrad focused on backend systems, real-time applications, and network-level problem solving.",
-  bio: "Computer Science undergraduate with strong foundations in computer networks, operating systems, and system-level troubleshooting. Experienced in building real-time and backend applications using Python, Node.js, and ReactJS, with a focus on reliable and scalable system design. Skilled in analyzing issues, debugging systems, and working in Linux-based environments.",
+    "CS '26 focused on Linux systems programming, backend engineering, and reliable real-time applications.",
+  bio: "Computer Science graduate with strong foundations in operating systems, computer networks, and Linux environments. Experienced in building low-level systems software in C—covering concurrency, process supervision, and memory stress testing—alongside real-time backend applications using Python, Node.js, and ReactJS. Focused on reliability, debugging, and rigorous testing.",
   location: "India",
   email: "divyanshuchander23@gmail.com",
   github: "https://github.com/divyanshuchander",
@@ -44,6 +44,18 @@ export const education = [
     period: "2021",
     location: "Chandimandir Cantt, India",
     highlights: [],
+  },
+];
+
+// ─── Experience ───────────────────────────────────────────────────────────────
+export const experience = [
+  {
+    role: "Trainee",
+    company: "HCLTech",
+    period: "Sep 2026 – Present",
+    current: true,
+    description: "Embedded Systems & Network Engineering",
+    skills: ["Engineering and Software Development"],
   },
 ];
 
