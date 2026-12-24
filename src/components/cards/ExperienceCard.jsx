@@ -31,22 +31,45 @@ export default function ExperienceCard() {
               flexWrap: 'wrap',
             }}
           >
-            <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                backgroundColor: 'var(--bg-card)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--accent)',
-                flexShrink: 0,
-                border: '1px solid var(--border)',
-              }}
-            >
-              <BriefcaseIcon />
-            </div>
+            {item.logo ? (
+              <div
+                style={{
+                  height: '38px',
+                  padding: '0 10px',
+                  borderRadius: '10px',
+                  backgroundColor: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  border: '1px solid var(--border)',
+                  boxShadow: 'var(--shadow-sm)',
+                }}
+              >
+                <img
+                  src={item.logo}
+                  alt={`${item.company} logo`}
+                  style={{ height: '14px', width: 'auto', display: 'block' }}
+                />
+              </div>
+            ) : (
+              <div
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '10px',
+                  backgroundColor: 'var(--bg-card)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--accent)',
+                  flexShrink: 0,
+                  border: '1px solid var(--border)',
+                }}
+              >
+                <BriefcaseIcon />
+              </div>
+            )}
 
             <div style={{ minWidth: '200px', flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <div

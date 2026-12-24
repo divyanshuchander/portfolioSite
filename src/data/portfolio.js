@@ -52,6 +52,7 @@ export const experience = [
   {
     role: "Trainee",
     company: "HCLTech",
+    logo: "/hcltech-logo.svg",
     period: "Sep 2026 – Present",
     current: true,
     description: "Embedded Systems & Network Engineering",
