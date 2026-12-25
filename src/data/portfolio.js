@@ -50,13 +50,24 @@ export const education = [
 // ─── Experience ───────────────────────────────────────────────────────────────
 export const experience = [
   {
-    role: "Trainee",
     company: "HCLTech",
     logo: "/hcltech-logo.svg",
     period: "Sep 2026 – Present",
-    current: true,
-    description: "Embedded Systems & Network Engineering",
-    skills: ["Engineering and Software Development"],
+    roles: [
+      {
+        role: "Senior Software Engineer",
+        period: "Dec 2026 – Present",
+        current: true,
+        description: "Embedded Systems & Network Engineering",
+      },
+      {
+        role: "Trainee",
+        period: "Sep 2026 – Dec 2026",
+        current: false,
+        description: "Embedded Systems & Network Engineering",
+        skills: ["Engineering and Software Development"],
+      },
+    ],
   },
 ];
 
