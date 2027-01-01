@@ -49,15 +49,15 @@ export default function ResumeCard() {
         <FileIcon />
       </div>
 
-      <div>
-        <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '4px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+        <h3 className="card-heading-md">
           Resume
-        </div>
-        <div style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>
+        </h3>
+        <div style={{ fontSize: 'var(--text-caption)', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
           {personal.name} · PDF
         </div>
-        <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-          Updated: {resume.lastUpdated}
+        <div className="meta-date">
+          Updated {resume.lastUpdated}
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 // src/components/cards/HeroCard.jsx
-import { personal, education } from '../../data/portfolio';
+import { personal } from '../../data/portfolio';
+import { ExperienceList } from './ExperienceCard';
 
 const GitHubIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -27,12 +28,6 @@ const LocationIcon = () => (
   </svg>
 );
 
-const BookIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-  </svg>
-);
-
 export default function HeroCard() {
   return (
     <div className="bento-card hero-card col-span-12 animate-fade-up">
@@ -48,42 +43,27 @@ export default function HeroCard() {
               onError={(e) => { e.target.src = '/my-photo.jpg'; }}
             />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span
-                style={{
-                  fontSize: '11px',
-                  fontWeight: '600',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent)',
-                  backgroundColor: 'var(--accent-soft)',
-                  padding: '2px 8px',
-                  borderRadius: '99px',
-                }}
-              >
+              <span className="status-pill">
+                <span className="status-pill-dot" aria-hidden="true" />
                 Open to Work
               </span>
             </div>
             <h1 className="hero-name">{personal.name}</h1>
             <p className="hero-title">
-              <span style={{ color: 'var(--text-tertiary)', marginRight: '6px' }}>
+              <span style={{ color: 'var(--text-tertiary)', display: 'inline-flex', alignItems: 'center' }}>
                 <LocationIcon />
               </span>
-              {personal.location} · Computer Science '26
+              <span>{personal.location}</span>
+              <span style={{ color: 'var(--border-strong)' }} aria-hidden="true">·</span>
+              <span className="tabular-nums">Computer Science &apos;26</span>
             </p>
           </div>
         </div>
 
         {/* Bio */}
-        <p
-          style={{
-            fontSize: '14px',
-            color: 'var(--text-secondary)',
-            lineHeight: '1.6',
-            maxWidth: '500px',
-          }}
-        >
+        <p className="hero-bio">
           {personal.bio}
         </p>
 
@@ -101,60 +81,10 @@ export default function HeroCard() {
         </div>
       </div>
 
-      {/* Right side: Education (Compact) */}
+      {/* Right side: Experience (Highlighted above Education) */}
       <div className="hero-right">
-        <div className="section-label" style={{ marginBottom: '0px' }}>Education</div>
-        {education.map((edu) => (
-          <div
-            key={edu.shortName}
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '12px',
-              padding: '12px',
-              borderRadius: 'var(--radius-sm)',
-              backgroundColor: 'var(--bg-subtle)',
-              border: '1px solid var(--border)',
-            }}
-          >
-            <div
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                backgroundColor: 'var(--bg-card)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--accent)',
-                flexShrink: 0,
-                border: '1px solid var(--border)',
-              }}
-            >
-              <BookIcon />
-            </div>
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
-                {edu.school}
-              </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                {edu.degree}
-              </div>
-              <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '2px' }}>
-                {edu.period}
-              </div>
-              {edu.highlights && edu.highlights.length > 0 && (
-                <div style={{ marginTop: '4px' }}>
-                  {edu.highlights.map((h) => (
-                    <div key={h} style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                      • {h}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
+        <div className="section-label" style={{ marginBottom: '0px' }}>Experience</div>
+        <ExperienceList />
       </div>
     </div>
   );

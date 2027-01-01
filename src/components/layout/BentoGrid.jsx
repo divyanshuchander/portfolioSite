@@ -1,6 +1,6 @@
 // src/components/layout/BentoGrid.jsx
 import HeroCard from '../cards/HeroCard';
-import ExperienceCard from '../cards/ExperienceCard';
+import EducationCard from '../cards/EducationCard';
 import SkillsCard from '../cards/SkillsCard';
 import { ProjectCard, projects } from '../cards/ProjectsCard';
 import HonorsCard from '../cards/HonorsCard';
@@ -11,8 +11,8 @@ import BlogCard from '../cards/BlogCard';
 /**
  * Bento Grid Layout:
  *
- * Row 1: [Hero 12col]
- * Row 2: [Experience 12col]
+ * Row 1: [Hero + Highlighted Experience 12col]
+ * Row 2: [Education 12col]
  * Row 3: [Skills 4col]       [Honors 4col]     [Resume+Contact 4col]
  * Row 4: [Project 01 — 6col] [Project 02 — 6col]
  * Row 5: [Project 03 — 6col] [Project 04 — 6col]
@@ -22,11 +22,11 @@ import BlogCard from '../cards/BlogCard';
 export default function BentoGrid() {
   return (
     <main className="bento-grid" role="main">
-      {/* Row 1 — Intro (Hero & Education combined) */}
+      {/* Row 1 — Intro & Highlighted Experience */}
       <HeroCard />
 
-      {/* Row 2 — Experience */}
-      <ExperienceCard />
+      {/* Row 2 — Education */}
+      <EducationCard />
 
       {/* Row 3 — Quick info */}
       <SkillsCard />
@@ -44,9 +44,9 @@ export default function BentoGrid() {
       </div>
 
       {/* Row 4–6 — Projects (each is its own card) */}
-      <div className="section-label col-span-12" style={{ marginTop: '16px', marginBottom: '-4px' }}>
+      <h2 className="section-label col-span-12" style={{ marginTop: '16px', marginBottom: '-4px' }}>
         Selected Projects
-      </div>
+      </h2>
       {projects.map((project, i) => (
         <ProjectCard key={project.title} project={project} ordinal={i + 1} />
       ))}

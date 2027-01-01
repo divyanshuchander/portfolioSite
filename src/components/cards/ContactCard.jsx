@@ -32,31 +32,7 @@ function ContactRow({ icon, label, value, href }) {
       href={href}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '10px',
-        padding: '10px',
-        borderRadius: 'var(--radius-sm)',
-        border: '1px solid var(--border)',
-        backgroundColor: 'var(--bg-subtle)',
-        textDecoration: 'none',
-        color: 'var(--text-secondary)',
-        fontSize: '13px',
-        transition: 'all 220ms cubic-bezier(0.4, 0, 0.2, 1)',
-        cursor: 'pointer',
-        minWidth: 0, // allow flex children to shrink
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.color = 'var(--accent)';
-        e.currentTarget.style.borderColor = 'var(--accent)';
-        e.currentTarget.style.backgroundColor = 'var(--accent-soft)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.color = 'var(--text-secondary)';
-        e.currentTarget.style.borderColor = 'var(--border)';
-        e.currentTarget.style.backgroundColor = 'var(--bg-subtle)';
-      }}
+      className="contact-row"
       aria-label={label}
     >
       <div
@@ -75,11 +51,11 @@ function ContactRow({ icon, label, value, href }) {
         {icon}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '10px', color: 'var(--text-tertiary)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <div className="text-eyebrow" style={{ letterSpacing: '0.06em' }}>
           {label}
         </div>
         {/* overflow:hidden + text-overflow:ellipsis prevents email from breaking layout */}
-        <div style={{ fontWeight: '500', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <div style={{ fontWeight: 'var(--weight-medium)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', lineHeight: '1.35', marginTop: '1px' }}>
           {value}
         </div>
       </div>

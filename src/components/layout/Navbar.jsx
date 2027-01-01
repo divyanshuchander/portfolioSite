@@ -13,8 +13,7 @@ export default function Navbar({ theme, onToggle }) {
           href="https://github.com/divyanshuchander"
           target="_blank"
           rel="noopener noreferrer"
-          className="social-link"
-          style={{ padding: '6px 12px', fontSize: '12px' }}
+          className="social-link navbar-link"
           aria-label="GitHub profile"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">

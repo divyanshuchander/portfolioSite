@@ -40,60 +40,20 @@ function PostItem({ post }) {
       href={post.link}
       target="_blank"
       rel="noopener noreferrer"
-      style={{
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: '10px',
-        padding: '12px',
-        borderRadius: 'var(--radius-sm)',
-        border: '1px solid var(--border)',
-        backgroundColor: 'var(--bg-subtle)',
-        textDecoration: 'none',
-        color: 'var(--text-secondary)',
-        fontSize: '13px',
-        transition: 'all 220ms cubic-bezier(0.4, 0, 0.2, 1)',
-        cursor: 'pointer',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'var(--accent)';
-        e.currentTarget.style.backgroundColor = 'var(--accent-soft)';
-        e.currentTarget.style.color = 'var(--text-primary)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'var(--border)';
-        e.currentTarget.style.backgroundColor = 'var(--bg-subtle)';
-        e.currentTarget.style.color = 'var(--text-secondary)';
-      }}
+      className="blog-post-item"
       aria-label={post.title}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{
-          fontWeight: '600',
-          color: 'var(--text-primary)',
-          lineHeight: '1.4',
-          marginBottom: '3px',
-          overflow: 'hidden',
-          display: '-webkit-box',
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: 'vertical',
-        }}>
+        <div className="blog-post-title">
           {post.title}
         </div>
         {post.subtitle && (
-          <div style={{
-            fontSize: '12px',
-            color: 'var(--text-tertiary)',
-            overflow: 'hidden',
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            lineHeight: '1.5',
-          }}>
+          <div className="blog-post-subtitle">
             {post.subtitle}
           </div>
         )}
         {formattedDate && (
-          <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '6px' }}>
+          <div className="meta-date" style={{ marginTop: '8px' }}>
             {formattedDate}
           </div>
         )}
@@ -123,7 +83,7 @@ async function fetchViaAllOrigins(rssUrl, maxPosts) {
     const getText = (tag) => item.querySelector(tag)?.textContent?.trim() ?? '';
     const rawDesc = getText('description');
     const subtitle = rawDesc
-      ? rawDesc.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) + '…'
+      ? rawDesc.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) + '…'
       : '';
     return {
       title: getText('title'),
@@ -146,7 +106,7 @@ async function fetchViaRss2Json(rssUrl, maxPosts) {
   return data.items.slice(0, maxPosts).map((item) => ({
     title: item.title,
     subtitle: item.description
-      ? item.description.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) + '…'
+      ? item.description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) + '…'
       : '',
     link: item.link,
     date: item.pubDate,
@@ -193,28 +153,30 @@ export default function BlogCard() {
       style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <div className="section-label" style={{ marginBottom: 0 }}>Blog</div>
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '4px',
-              fontSize: '10px',
-              fontWeight: '600',
+              gap: '5px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: 'var(--text-micro)',
+              fontWeight: 'var(--weight-medium)',
               color: 'var(--text-tertiary)',
               backgroundColor: 'var(--bg-subtle)',
-              padding: '2px 8px',
+              padding: '2.5px 8px',
               borderRadius: '99px',
               border: '1px solid var(--border)',
+              lineHeight: 1.2,
             }}
           >
             <MediumIcon />
             Medium
           </div>
           {error && (
-            <span style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>
-              (offline — showing placeholder)
+            <span className="meta-date">
+              (offline — showing saved articles)
             </span>
           )}
         </div>
@@ -222,13 +184,14 @@ export default function BlogCard() {
           href={`https://medium.com/@${blog.mediumUsername}`}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}
+          className="project-link project-link-primary"
+          style={{ fontWeight: 'var(--weight-medium)' }}
         >
           All posts <ArrowIcon />
         </a>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '10px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '12px' }}>
         {posts === null ? (
           // Loading skeletons
           Array.from({ length: blog.maxPosts }).map((_, i) => (

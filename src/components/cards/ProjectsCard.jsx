@@ -41,70 +41,46 @@ export function ProjectCard({ project, ordinal }) {
     >
       {/* Header */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', minWidth: 0 }}>
             {/* Ordinal number */}
-            <span
-              style={{
-                fontFamily: "'Fraunces', Georgia, serif",
-                fontSize: '28px',
-                fontWeight: '300',
-                color: 'var(--border-strong)',
-                lineHeight: '1',
-              }}
-            >
+            <span className="project-ordinal">
               {String(ordinal).padStart(2, '0')}
             </span>
-            <div>
-              <h3
-                style={{
-                  fontFamily: "'Fraunces', Georgia, serif",
-                  fontSize: '18px',
-                  fontWeight: '600',
-                  color: 'var(--text-primary)',
-                  lineHeight: '1.2',
-                }}
-              >
+            <div style={{ minWidth: 0 }}>
+              <h3 className="card-heading-lg">
                 {project.title}
               </h3>
               {project.subtitle && (
-                <div style={{ fontSize: '12px', color: 'var(--text-tertiary)', marginTop: '2px' }}>
+                <div className="card-subtitle" style={{ marginTop: '3px' }}>
                   {project.subtitle}
                 </div>
               )}
             </div>
           </div>
-          <span className="project-year">{project.year}</span>
+          <span className="project-year" style={{ flexShrink: 0 }}>{project.year}</span>
         </div>
 
         {/* Description */}
-        <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.7', marginBottom: '14px' }}>
+        <p className="card-body" style={{ marginBottom: '16px' }}>
           {project.description}
         </p>
 
         {/* Stack */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {project.stack.map((tech) => (
-            <span key={tech} className="tag">{tech}</span>
+            <span key={tech} className="tag tag-mono">{tech}</span>
           ))}
         </div>
       </div>
 
       {/* Links */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', paddingTop: '4px', borderTop: '1px solid var(--border)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
         <a
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            fontSize: '12px',
-            fontWeight: '600',
-            color: 'var(--accent)',
-            textDecoration: 'none',
-          }}
+          className="project-link project-link-primary"
           aria-label={`View ${project.title} source code`}
         >
           <GitHubIcon /> Source <ArrowIcon />
@@ -114,28 +90,7 @@ export function ProjectCard({ project, ordinal }) {
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '12px',
-              fontWeight: '600',
-              color: 'var(--text-primary)',
-              textDecoration: 'none',
-              backgroundColor: 'var(--accent-soft)',
-              padding: '4px 12px',
-              borderRadius: '99px',
-              border: '1px solid var(--accent)',
-              transition: 'all 180ms ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--accent)';
-              e.currentTarget.style.color = 'white';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--accent-soft)';
-              e.currentTarget.style.color = 'var(--text-primary)';
-            }}
+            className="project-link project-link-live"
             aria-label={`Live demo of ${project.title}`}
           >
             <GlobeIcon /> Live Demo <ArrowIcon />

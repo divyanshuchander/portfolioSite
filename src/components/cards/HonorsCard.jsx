@@ -2,9 +2,9 @@
 import { honors } from '../../data/portfolio';
 
 const colorMap = {
-  gold: { bg: 'rgba(217,119,6,0.1)', color: '#d97706', border: 'rgba(217,119,6,0.25)' },
+  gold: { bg: 'var(--gold-soft)', color: 'var(--gold)', border: 'var(--gold-border)' },
   indigo: { bg: 'var(--accent-soft)', color: 'var(--accent)', border: 'rgba(99,102,241,0.25)' },
-  slate: { bg: 'rgba(100,116,139,0.1)', color: '#64748b', border: 'rgba(100,116,139,0.25)' },
+  slate: { bg: 'var(--slate-soft)', color: 'var(--slate-text)', border: 'var(--slate-border)' },
 };
 
 const TrophyIcon = () => (
@@ -49,19 +49,19 @@ export default function HonorsCard() {
                 >
                   <TrophyIcon />
                 </div>
-                <div style={{ flex: 1 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
+                    <span className="card-heading-sm" style={{ fontSize: 'var(--text-body-sm)' }}>
                       {honor.title}
                     </span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', flexShrink: 0 }}>
+                    <span className="meta-date" style={{ flexShrink: 0, paddingTop: '2px' }}>
                       {honor.year}
                     </span>
                   </div>
-                  <div style={{ fontSize: '12px', fontWeight: '600', color: c.color, marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--text-caption)', fontWeight: 'var(--weight-semibold)', color: c.color, marginTop: '3px', lineHeight: '1.35' }}>
                     {honor.position}
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '1px' }}>
+                  <div style={{ fontSize: 'var(--text-meta)', color: 'var(--text-tertiary)', marginTop: '2px', lineHeight: '1.45' }}>
                     {honor.level}
                   </div>
                 </div>

@@ -1,18 +1,10 @@
 // src/components/cards/SkillsCard.jsx
 import { skills } from '../../data/portfolio';
 
-function SkillGroup({ label, items, accentColor }) {
+function SkillGroup({ label, items }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <div
-        style={{
-          fontSize: '10px',
-          fontWeight: '700',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          color: 'var(--text-tertiary)',
-        }}
-      >
+      <div className="text-eyebrow">
         {label}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
